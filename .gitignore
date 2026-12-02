@@ -16,6 +16,7 @@ lib
 *.out
 
 # AoC input files
+**/example.txt
 **/input.txt
 
 # AoC 2022 specific
