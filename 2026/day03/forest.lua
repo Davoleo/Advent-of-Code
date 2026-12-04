@@ -45,6 +45,43 @@ repeat
         I = I + 1
     until I+Size > ForestSize
     Size = Size+1
-until Size > 140
+until Size >= ForestSize
 
 print("The total number of artificial squares in the forest is: " .. NSquares)
+
+print("---------------------------------------------------------------------")
+print("Part 2: Adding skewed tree squares.")
+
+Size = 2
+repeat 
+    I = 1
+        repeat
+            J = 1
+            repeat
+                local skew = 1
+                repeat 
+                    local t1 = Forest[I][J]
+
+                    local manW = skew
+                    local manH = Size-skew
+                    if math.max(I+manH+manW, J+manW) <= ForestSize and math.min(J-manH, J+manW-manH) > 0 then
+
+                        local t2 = Forest[I+manH][J+manW]
+                        local b1 = Forest[I+manW][J-manH]
+                        local b2 = Forest[I+manH+manW][J+manW-manH]
+
+                        if t1 == '#' and t2 == '#' and b1 == '#' and b2 == '#' then
+                            print('t1: ('..I..','..J..'), t2: ('..I+manH..','..J+manW..'), b1: ('..I+manW..','..J-manH..') b2: ('..I+manH+manW..','..J+manW-manH..')')
+                            NSquares = NSquares+1
+                        end
+                    end
+                    skew = skew+1
+                until skew >= Size            
+            J = J + 1
+            until J > ForestSize
+            I = I + 1
+        until I > ForestSize
+    Size = Size+1
+until Size >= ForestSize
+
+print("The total Number of tree squares, also optionally skewed is: " .. NSquares)
